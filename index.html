@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nuts and Bolts Algorithm</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+      color: white;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    header h1 {
+      font-size: 42px;
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: #cbd5e1;
+      font-size: 18px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .card h2 {
+      color: #facc15;
+      margin-bottom: 15px;
+      font-size: 26px;
+    }
+
+    .problem p {
+      line-height: 1.8;
+      color: #e2e8f0;
+      font-size: 17px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    button {
+      border: none;
+      padding: 13px 24px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(59,130,246,0.5);
+    }
+
+    .visual-area {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 22px;
+      color: #93c5fd;
+    }
+
+    .items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      min-height: 120px;
+      align-items: center;
+    }
+
+    .item {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 22px;
+      font-weight: bold;
+      transition: 0.3s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    .nut {
+      background: linear-gradient(135deg, #f97316, #facc15);
+      color: #1e293b;
+      border: 5px solid #fed7aa;
+    }
+
+    .bolt {
+      background: linear-gradient(135deg, #64748b, #cbd5e1);
+      color: #0f172a;
+      border-radius: 12px;
+    }
+
+    .matched {
+      background: linear-gradient(135deg, #22c55e, #86efac) !important;
+      color: #052e16;
+      transform: scale(1.1);
+    }
+
+    .pivot {
+      outline: 5px solid #ef4444;
+      transform: scale(1.15);
+    }
+
+    .output {
+      background: #020617;
+      border-radius: 15px;
+      padding: 20px;
+      color: #d1fae5;
+      min-height: 180px;
+      font-family: monospace;
+      line-height: 1.7;
+      overflow-y: auto;
+      max-height: 300px;
+    }
+
+    .algorithm {
+      color: #e2e8f0;
+      line-height: 1.8;
+    }
+
+    .algorithm ol {
+      padding-left: 25px;
+    }
+
+    .complexity {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+    }
+
+    .box h3 {
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    .box p {
+      font-size: 20px;
+      font-weight: bold;
+      color: #facc15;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 768px) {
+      .visual-area {
+        grid-template-columns: 1fr;
+      }
+
+      header h1 {
+        font-size: 30px;
+      }
+
+      .item {
+        width: 58px;
+        height: 58px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <header>
+      <h1>🔩 Nuts and Bolts Matching</h1>
+      <p>Divide and Conquer Algorithm Visualizer</p>
+    </header>
+
+    <div class="card problem">
+      <h2>Problem Statement</h2>
+      <p>
+        You are given <b>n nuts</b> and <b>n bolts</b> of different sizes.
+        A nut can only be compared with a bolt. We cannot compare two nuts
+        or two bolts directly. The goal is to match every nut with its
+        corresponding bolt using a divide and conquer approach with average
+        case efficiency <b>Θ(n log n)</b>.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Interactive Visualization</h2>
+
+      <div class="controls">
+        <button onclick="shuffleItems()">Shuffle</button>
+        <button onclick="startMatching()">Start Matching</button>
+        <button onclick="resetItems()">Reset</button>
+      </div>
+
+      <br>
+
+      <div class="visual-area">
+        <div>
+          <h3 class="section-title">Nuts</h3>
+          <div class="items" id="nuts"></div>
+        </div>
+
+        <div>
+          <h3 class="section-title">Bolts</h3>
+          <div class="items" id="bolts"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Execution Steps</h2>
+      <div class="output" id="output">
+        Click "Start Matching" to see the algorithm steps...
+      </div>
+    </div>
+
+    <div class="card algorithm">
+      <h2>Algorithm Idea</h2>
+      <ol>
+        <li>Select a bolt as pivot.</li>
+        <li>Partition all nuts using that bolt.</li>
+        <li>Find the matching nut.</li>
+        <li>Use the matched nut to partition all bolts.</li>
+        <li>Now one nut-bolt pair is fixed.</li>
+        <li>Recursively solve left and right parts.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>Complexity Analysis</h2>
+      <div class="complexity">
+        <div class="box">
+          <h3>Best Case</h3>
+          <p>Θ(n log n)</p>
+        </div>
+        <div class="box">
+          <h3>Average Case</h3>
+          <p>Θ(n log n)</p>
+        </div>
+        <div class="box">
+          <h3>Worst Case</h3>
+          <p>Θ(n²)</p>
+        </div>
+        <div class="box">
+          <h3>Technique</h3>
+          <p>Divide & Conquer</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Designed for Algorithm Learning | Nuts and Bolts Problem</p>
+    </footer>
+
+  </div>
+
+  <script>
+    let nuts = [1, 2, 3, 4, 5, 6];
+    let bolts = [1, 2, 3, 4, 5, 6];
+
+    function render() {
+      const nutBox = document.getElementById("nuts");
+      const boltBox = document.getElementById("bolts");
+
+      nutBox.innerHTML = "";
+      boltBox.innerHTML = "";
+
+      nuts.forEach(n => {
+        const div = document.createElement("div");
+        div.className = "item nut";
+        div.id = "nut-" + n;
+        div.innerHTML = "N" + n;
+        nutBox.appendChild(div);
+      });
+
+      bolts.forEach(b => {
+        const div = document.createElement("div");
+        div.className = "item bolt";
+        div.id = "bolt-" + b;
+        div.innerHTML = "B" + b;
+        boltBox.appendChild(div);
+      });
+    }
+
+    function shuffleArray(arr) {
+      return arr.sort(() => Math.random() - 0.5);
+    }
+
+    function shuffleItems() {
+      nuts = shuffleArray([...nuts]);
+      bolts = shuffleArray([...bolts]);
+      document.getElementById("output").innerHTML =
+        "Nuts and bolts shuffled successfully...";
+      render();
+    }
+
+    function resetItems() {
+      nuts = [1, 2, 3, 4, 5, 6];
+      bolts = [1, 2, 3, 4, 5, 6];
+      document.getElementById("output").innerHTML =
+        "Click \"Start Matching\" to see the algorithm steps...";
+      render();
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function startMatching() {
+      const output = document.getElementById("output");
+      output.innerHTML = "";
+
+      for (let i = 0; i < nuts.length; i++) {
+        let currentBolt = bolts[i];
+
+        output.innerHTML += `Step ${i + 1}: Choose Bolt B${currentBolt} as pivot.<br>`;
+
+        document.getElementById("bolt-" + currentBolt).classList.add("pivot");
+        await sleep(800);
+
+        output.innerHTML += `Compare Bolt B${currentBolt} with all Nuts.<br>`;
+
+        let matchedNut = nuts.find(n => n === currentBolt);
+
+        await sleep(800);
+
+        output.innerHTML += `Matched Nut N${matchedNut} with Bolt B${currentBolt}.<br><br>`;
+
+        document.getElementById("nut-" + matchedNut).classList.add("matched");
+        document.getElementById("bolt-" + currentBolt).classList.remove("pivot");
+        document.getElementById("bolt-" + currentBolt).classList.add("matched");
+
+        await sleep(900);
+      }
+
+      output.innerHTML += "All nuts and bolts are matched successfully!";
+    }
+
+    render();
+  </script>
+</body>
+</html>
